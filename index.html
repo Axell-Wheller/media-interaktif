@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jelajah Tata Surya 3D</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    
+    <button id="musicToggle" class="music-btn">🔇 Musik: Off</button>
+
+    <div class="app-container">
+        <div class="stars" id="stars"></div>
+
+        <div class="page active" id="page0">
+            <div class="landing-decoration">
+                <div class="landing-sun"></div> <div class="landing-content-left">
+                    <div class="planet-preview" id="landingPlanet"></div>
+                    <div class="texture-picker">
+                        <span style="font-size: 12px; margin-bottom:5px;">Pilih Planet:</span>
+                        <div class="row">
+                            <div class="picker-btn" onclick="changeLandingTexture('earth')" style="background-image: url('images/earth.jpg')"></div>
+                            <div class="picker-btn" onclick="changeLandingTexture('mars')" style="background-image: url('images/mars.jpg')"></div>
+                            <div class="picker-btn" onclick="changeLandingTexture('jupiter')" style="background-image: url('images/jupiter.jpg')"></div>
+                        </div>
+                    </div>
+
+                    <div class="astro-preview" id="landingAstro"></div>
+                    <div class="texture-picker">
+                        <span style="font-size: 12px; margin-bottom:5px;">Pilih Suit:</span>
+                        <div class="row">
+                            <div class="picker-btn" onclick="changeAstro('1')" style="background: white;"></div>
+                            <div class="picker-btn" onclick="changeAstro('2')" style="background: orange;"></div>
+                            <div class="picker-btn" onclick="changeAstro('3')" style="background: #00d2ff;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="login-card">
+                <h1>Selamat Datang,<br>Penjelajah! 🚀</h1>
+                <p>Masukkan nama untuk memulai misi.</p>
+                <input type="text" id="usernameInput" placeholder="Nama Astronaut..." autocomplete="off">
+                <button id="startJourneyBtn" class="primary-btn">Luncurkan Roket 🚀</button>
+            </div>
+        </div>
+
+        <div class="page" id="page1">
+            <header class="header">
+                <h1 class="main-title">Halo, <span id="displayUsername" style="color: #FFD700;">Traveler</span>!</h1>
+                <p class="subtitle">Arahkan kursor ke orbit untuk stop. Klik planet untuk detail.</p>
+            </header>
+            
+            <div class="solar-system">
+                <div class="sun" id="sun-center"></div>
+                <div class="orbit-system" id="sys-mercury"><div class="planet planet-mercury" id="p-mercury"></div></div>
+                <div class="orbit-system" id="sys-venus"><div class="planet planet-venus" id="p-venus"></div></div>
+                <div class="orbit-system" id="sys-earth"><div class="planet planet-earth" id="p-earth"></div></div>
+                <div class="orbit-system" id="sys-mars"><div class="planet planet-mars" id="p-mars"></div></div>
+                <div class="orbit-system" id="sys-jupiter"><div class="planet planet-jupiter" id="p-jupiter"></div></div>
+                <div class="orbit-system" id="sys-saturn"><div class="planet planet-saturn" id="p-saturn"></div></div>
+                <div class="orbit-system" id="sys-uranus"><div class="planet planet-uranus" id="p-uranus"></div></div>
+                <div class="orbit-system" id="sys-neptune"><div class="planet planet-neptune" id="p-neptune"></div></div>
+            </div>
+        </div>
+
+        <div class="page" id="page2">
+            <header class="header">
+                <h1 class="main-title" id="planetDetailTitle">Detail Objek</h1>
+                <p class="subtitle">Geser planet untuk memutar 360°</p>
+            </header>
+            
+            <div class="planet-detail-container">
+                <div class="visual-wrapper">
+                    <div class="planet-visual" id="planetVisual"></div>
+                    <p class="drag-hint">↔ Geser / Drag</p>
+                </div>
+                
+                <div class="planet-info-card">
+                    <h2 class="planet-name" id="planetName">Nama</h2>
+                    <p class="planet-type" id="planetType">Tipe</p>
+                    <div class="planet-description" id="planetDescription"></div>
+                    <div class="stats-grid" id="statsGrid"></div>
+                    <div class="fun-fact-box">
+                        <strong>💡 Fakta Unik:</strong>
+                        <p id="planetFunFact">...</p>
+                    </div>
+                </div>
+            </div>
+            <button class="back-to-solar-btn" id="backBtnDetail">← Kembali ke Orbit</button>
+        </div>
+
+        <div class="page" id="page3">
+            <header class="header">
+                <h1 class="main-title">Kuis Astronomi</h1>
+                <p class="subtitle">Jawab 10 pertanyaan berikut</p>
+            </header>
+
+            <div id="score-card" class="score-card" style="display: none;">
+                <h2>Skor Kamu</h2>
+                <div class="final-score" id="finalScoreText">0</div>
+                <button class="restart-btn" onclick="location.reload()">Main Lagi</button>
+            </div>
+
+            <div class="quiz-container" id="quizContainer"></div>
+
+            <div style="text-align: center; margin-bottom: 50px;">
+                <button id="finishQuizBtn" class="finish-btn" style="display: none;">Lihat Hasil</button>
+            </div>
+        </div>
+
+        <button class="nav-button left" id="prevBtn" style="display: none;">← Kembali</button>
+        <button class="nav-button right" id="nextBtn" style="display: none;">Mulai Kuis →</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
